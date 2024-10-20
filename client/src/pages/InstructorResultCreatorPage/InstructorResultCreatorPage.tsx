@@ -146,7 +146,8 @@ export default function InstructorResultCreatorPage() {
 
             onSaveSnackbar(resultCreator);
 
-            resultCreator.add();
+            // uncomment if you want to disable editing mode after saving result and moving to the next child
+            // resultCreator.add();
 
             redirectToNextChild();
         }
