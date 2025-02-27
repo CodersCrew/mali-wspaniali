@@ -71,6 +71,7 @@ export class FreshmailProvider implements Sendable {
         console.log('Emails processed: ', options.bcc.length);
       })
       .catch(error => {
+        console.log('Error: ', error);
         errors.push(...error.response.data.errors);
       });
 

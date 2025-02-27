@@ -33,7 +33,7 @@ export class ResetPasswordHandler
         jwt: payload,
       });
 
-      this.sendMail.send({
+      await this.sendMail.send({
         bcc: [mail],
         from: process.env.SENDER,
         subject: 'Zmiana hasła na platformie Mali Wspaniali',
@@ -47,7 +47,7 @@ export class ResetPasswordHandler
 
   private createTemplate(responsePath: string) {
     return `
-    <html>
+    <html lang="pl">
       <head>
         <style>
           body { margin: 0 88px 75px 88px }
@@ -63,7 +63,7 @@ export class ResetPasswordHandler
           .caption { font-weight: 400; font-size: 12px; line-height: 15px; letter-spacing: 0.4px; }
           .container { text-align: center; color: #212121; }
           .header { background-color: #00ACC1; display: flex; justify-content: center; padding: 12px 0;
-          box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 4px 5px rgba(0, 0, 0, 0.14), 0px 1px 10px rgba(0, 0, 0, 0.12);
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 4px 5px rgba(0, 0, 0, 0.14), 0 1px 10px rgba(0, 0, 0, 0.12);
           }
           .content { padding: 24px 33px; border: 1px solid #00ACC1; border-top: unset; }
           .button { text-transform: uppercase; background-color: #FF3D00; color: #fff; font-size: 14px; font-weight: 500; padding: 6px 16px; text-decoration: none; transition: background-color 0.5s; border-radius: 4px; }
@@ -72,12 +72,12 @@ export class ResetPasswordHandler
           .divider { border-bottom: 1px solid #64B5F6; margin: 32px 0 24px 0 }
           .footer { display: flex; text-align: left; justify-content: space-between; }
           .links { margin-top: 12px; }
-        </style>
+        </style><title></title>
       </head>
       <body>
       <div class="container">
         <div class="header">
-          <img src="https://i.imgur.com/MsaTTCa.png" />
+          <img src="https://i.imgur.com/MsaTTCa.png" alt="logo" />
         </div>
         <div class="content">
           <h4>Dzień dobry!</h4>
@@ -91,20 +91,20 @@ export class ResetPasswordHandler
             <a class="button" href="${responsePath}">stwórz nowe hasło</a>
           </div>
           <p class="caption">
-            Jeśli nie rejestrowałeś/łaś się na platformie Mali Wspaniali to zignoruj tą wiadomość.
+            Jeśli nie rejestrowałeś/łaś się na platformie Mali Wspaniali to zignoruj tę wiadomość.
           </p>
           <div class="divider"></div>
           <div class="footer caption">
             <div class="address">
                   Fundacja Mali Wspaniali</br>
-              ul. Ślężna 2 - 24, 53-302 Wrocław</br></br>
+              ul. Poznańska 14, 53-652 Wrocław</br></br>
               <a href="mailto:fundacja@mali-wspaniali.pl">fundacja@mali-wspaniali.pl</a>
             </div>
             <div class="contact">
               Odwiedź nas na:</br>
               <div class="links">
-                <a href="https://www.facebook.com/maliwspanialifundacja"><img src="https://i.imgur.com/WflVPeN.png" /></a>
-                <a href="https://www.youtube.com/channel/UC8_5pq7EqIwJZNBRPtEEqwQ"><img src="https://i.imgur.com/RV9kI6n.png" /></a>
+                <a href="https://www.facebook.com/maliwspanialifundacja"><img src="https://i.imgur.com/WflVPeN.png" alt="logo-fb" /></a>
+                <a href="https://www.youtube.com/channel/UC8_5pq7EqIwJZNBRPtEEqwQ"><img src="https://i.imgur.com/RV9kI6n.png" alt="logo-yt" /></a>
               </div>
             </div>
           </div>
