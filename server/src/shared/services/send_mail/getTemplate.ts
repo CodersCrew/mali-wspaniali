@@ -1,6 +1,7 @@
+// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 export function getTemplate(options: { title: string; content: string }) {
   return `
-    <html>
+    <html lang="pl">
       <head>
         <style>
           body { margin: 0 88px 75px 88px }
@@ -16,7 +17,7 @@ export function getTemplate(options: { title: string; content: string }) {
           .caption { font-weight: 400; font-size: 12px; line-height: 15px; letter-spacing: 0.4px; }
           .container { text-align: left; color: #212121; }
           .header { background-color: #00ACC1; display: flex; justify-content: center; padding: 12px 0;
-          box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 4px 5px rgba(0, 0, 0, 0.14), 0px 1px 10px rgba(0, 0, 0, 0.12);
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 4px 5px rgba(0, 0, 0, 0.14), 0 1px 10px rgba(0, 0, 0, 0.12);
           }
           .header svg { width: 107px; height: 40px; }
           .content { padding: 24px 33px; border: 1px solid #00ACC1; border-top: unset; }
@@ -27,6 +28,7 @@ export function getTemplate(options: { title: string; content: string }) {
           .footer { display: flex; text-align: left; justify-content: space-between; }
           .links { margin-top: 12px; }
         </style>
+        <title></title>
       </head>
       <body>
       <div class="container">
@@ -43,14 +45,14 @@ export function getTemplate(options: { title: string; content: string }) {
           <div class="footer caption">
             <div class="address">
                   Fundacja Mali Wspaniali</br>
-              ul. Ślężna 2 - 24, 53-302 Wrocław</br></br>
+              ul. Poznańska 14, 53-652 Wrocław</br></br>
               <a href="mailto:fundacja@mali-wspaniali.pl">fundacja@mali-wspaniali.pl</a>
             </div>
             <div class="contact">
               Odwiedź nas na:</br>
               <div class="links">
-                <a href="https://www.facebook.com/maliwspanialifundacja"><img src="https://i.imgur.com/WflVPeN.png" /></a>
-                <a href="https://www.youtube.com/channel/UC8_5pq7EqIwJZNBRPtEEqwQ"><img src="https://i.imgur.com/RV9kI6n.png" /></a>
+                <a href="https://www.facebook.com/maliwspanialifundacja"><img src="https://i.imgur.com/WflVPeN.png"  alt="facebook-logo"/></a>
+                <a href="https://www.youtube.com/channel/UC8_5pq7EqIwJZNBRPtEEqwQ"><img src="https://i.imgur.com/RV9kI6n.png" alt="youtube-logo" /></a>
               </div>
             </div>
           </div>
