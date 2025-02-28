@@ -9,7 +9,7 @@ import * as process from 'process';
 @Injectable()
 export class MailersendProvider implements Sendable {
   private readonly bccsPerEmail = 10; // 10 emails per request for Trial and Hobby;
-  private readonly emailsPerRequest = 5; // bulk emails: 5 emails per request for Trial, 500 for Hobby
+  private readonly emailsPerRequest = 500; // bulk emails: 5 emails per request for Trial, 500 for Hobby
   private readonly requestsPerMinute = 10; // 10 requests per minute for Trial and Hobby
   private readonly chunkSize = this.bccsPerEmail * this.emailsPerRequest;
   // private lastSend = 0;
