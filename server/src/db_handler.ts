@@ -28,7 +28,7 @@ export async function connect(): Promise<void> {
     },
     binary: {
       // version: '4.4.2',
-      version: '8.0.4',
+      version: '6.0.14',
     },
   });
 
