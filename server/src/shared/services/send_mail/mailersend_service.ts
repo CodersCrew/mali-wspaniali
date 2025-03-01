@@ -47,8 +47,8 @@ export class MailersendProvider implements Sendable {
         new Recipient(chunk.length > 1 ? process.env.SENDER : chunk[0]),
       ];
       const recipients = chunk
-        .map(recipient => new Recipient(recipient))
-        .filter(recipient => recipient !== recipientTo[0]);
+        .filter(recipient => recipient !== recipientTo[0].email)
+        .map(recipient => new Recipient(recipient));
 
       const emailParams = new EmailParams()
         .setFrom(new Sender(from))

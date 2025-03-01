@@ -20,7 +20,6 @@ export interface Sendable {
 export class SendMail {
   constructor(
     private sandboxProvider: SandboxProvider,
-    private readonly freshmailService: FreshmailProvider,
     private readonly mailersendProvider: MailersendProvider,
   ) {}
 
