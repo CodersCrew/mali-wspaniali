@@ -26,14 +26,12 @@ export class SendMail {
 
   async send(options: MailOptions): Promise<string[]> {
     if (process.env.IS_PRODUCTION_MAIL === 'true') {
-      // return await this.freshmailService.send(options);
       return await this.mailersendProvider.send(options);
     }
 
-    // await this.sandboxProvider.send(options);
-    // console.log('Emails processed:', options.bcc.length);
-    //
-    // return [];
-    return await this.mailersendProvider.send(options);
+    await this.sandboxProvider.send(options);
+    console.log('Emails processed:', options.bcc.length);
+
+    return [];
   }
 }
