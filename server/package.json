@@ -21,12 +21,12 @@
     "test:e2e": "env NODE_ENV=test jest --runInBand --config ./jest-e2e.json"
   },
   "dependencies": {
-    "@apollo/gateway": "^0.17.0",
+    "@apollo/gateway": "^2.10.1",
     "@nestjs/common": "^7.0.0",
     "@nestjs/config": "^0.5.0",
     "@nestjs/core": "^7.0.0",
     "@nestjs/cqrs": "^7.0.0",
-    "@nestjs/graphql": "7.9.1",
+    "@nestjs/graphql": "13.0.4",
     "@nestjs/jwt": "^7.1.0",
     "@nestjs/mongoose": "7.2.4",
     "@nestjs/passport": "^7.1.0",
