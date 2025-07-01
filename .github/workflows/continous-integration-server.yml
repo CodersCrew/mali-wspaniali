@@ -4,7 +4,7 @@ on: push
 
 jobs:
     lint-and-test:
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-22.04
         strategy:
             matrix:
                 node: [14.x]
