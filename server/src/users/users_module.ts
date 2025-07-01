@@ -31,6 +31,7 @@ import { ChildAssessmentResultRepository } from './domain/repositories/child_ass
 import { ChildAssessmentResultSchema } from './schemas/child_assessment_result_schema';
 import { FreshmailProvider } from '../shared/services/send_mail/freshmail_service';
 import { ChildAssessmentResultResolver } from './child_assessment_result_resolver';
+import { MailersendProvider } from '@app/shared/services/send_mail/mailersend_service';
 
 @Module({
   imports: [
@@ -67,6 +68,7 @@ import { ChildAssessmentResultResolver } from './child_assessment_result_resolve
     SandboxProvider,
     SendMail,
     FreshmailProvider,
+    MailersendProvider,
     UserChangePasswordCronService,
     ...CommandHandlers,
     ...QueryHandlers,

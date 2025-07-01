@@ -14,6 +14,7 @@ import { GqlAuthGuard } from '../users/guards/jwt_guard';
 import { SendMail } from '../shared/services/send_mail/send_mail';
 import { FreshmailProvider } from '../shared/services/send_mail/freshmail_service';
 import { SandboxProvider } from '../shared/services/send_mail/nodemailer_provider';
+import { MailersendProvider } from '@app/shared/services/send_mail/mailersend_service';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { SandboxProvider } from '../shared/services/send_mail/nodemailer_provide
     SendMail,
     FreshmailProvider,
     SandboxProvider,
+    MailersendProvider,
     ...CommandHandlers,
     ...EventHandlers,
     ...QueryHandlers,

@@ -2,8 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { FreshmailProvider } from './freshmail_service';
 
 import { SandboxProvider } from './nodemailer_provider';
+import { MailersendProvider } from './mailersend_service';
 
-interface MailOptions {
+export interface MailOptions {
   from: string;
   bcc: string[];
   subject: string;
@@ -19,16 +20,17 @@ export interface Sendable {
 export class SendMail {
   constructor(
     private sandboxProvider: SandboxProvider,
-    private readonly freshmailService: FreshmailProvider,
+    private readonly mailersendProvider: MailersendProvider,
   ) {}
 
-  send(options: MailOptions): void {
+  async send(options: MailOptions): Promise<string[]> {
     if (process.env.IS_PRODUCTION_MAIL === 'true') {
-      this.freshmailService.send(options);
-
-      return;
+      return await this.mailersendProvider.send(options);
     }
 
-    this.sandboxProvider.send(options);
+    await this.sandboxProvider.send(options);
+    console.log('Emails processed:', options.bcc.length);
+
+    return [];
   }
 }
