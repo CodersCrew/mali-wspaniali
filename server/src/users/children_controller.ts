@@ -27,7 +27,7 @@ export class ChildrenController {
       new GetAssessmentsQuery(assessmentId),
     );
 
-    const getTotalMark = (total) => {
+    const getTotalMark = total => {
       const resultDescription = {
         scale39: 'niski, niedostateczny poziom sprawności fizycznej',
         scale49: 'dostateczny poziom sprawności fizycznej',
@@ -82,20 +82,18 @@ export class ChildrenController {
 
     const children = await this.queryBus.execute(new GetAllChildrenQuery());
 
-    children.forEach((child) => {
+    children.forEach(child => {
       if (child.results.length) {
         child.results = child.results.filter(
-          (result) => result.assessmentId === assessmentId,
+          result => result.assessmentId === assessmentId,
         );
       }
     });
 
-    const childrenInAssessment = children.filter(
-      (child) => child.results.length,
-    );
+    const childrenInAssessment = children.filter(child => child.results.length);
 
     const results = childrenInAssessment
-      .filter((child) => !!child.results.length)
+      .filter(child => !!child.results.length)
       /*
       .filter(
         (child) =>
@@ -112,7 +110,7 @@ export class ChildrenController {
 */
       // TODO: customize! Distinguish the FIRST test, the LAST test, or BOTH tests
       .filter(
-        (child) =>
+        child =>
           // TODO: the first test
           child.results[0].firstMeasurementJumpResult ||
           child.results[0].firstMeasurementRunResult ||
@@ -124,7 +122,7 @@ export class ChildrenController {
           child.results[0].lastMeasurementThrowResult ||
           child.results[0].lastMeasurementPendelumRunResult,
       )
-      .map((child) => {
+      .map(child => {
         const result = { ...data[0] };
 
         const firstCurrentParams = countParams(

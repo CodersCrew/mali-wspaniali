@@ -125,10 +125,11 @@ export class ChildResolver {
   @Query(() => [ChildDTO])
   @UseGuards(new GqlAuthGuard({ role: 'admin' }))
   async allChildren() {
-    const childrenWithKindergarten: ChildWithKindergarten[] =
-      await this.queryBus.execute(new GetAllChildrenQuery());
+    const childrenWithKindergarten: ChildWithKindergarten[] = await this.queryBus.execute(
+      new GetAllChildrenQuery(),
+    );
 
-    return childrenWithKindergarten.map((child) => ({
+    return childrenWithKindergarten.map(child => ({
       ...child.child,
       kindergarten: child.kindergarten,
       results: child.results,
