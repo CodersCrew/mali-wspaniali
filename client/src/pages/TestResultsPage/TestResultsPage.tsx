@@ -132,10 +132,7 @@ export default function TestResultsPage() {
                             onChange={handleSelectAssessmentType}
                             disabled={loading}
                         />
-
-                        <TestToggleButton value={selectedAssessmentPart} onChange={handleSelectAssessmentType} />
                     </Box>
-
 
                     <TextField
                         label={t('add-test-view.kindergartens.find-kindergarten')}

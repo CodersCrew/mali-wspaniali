@@ -35,6 +35,7 @@ export class GetAllChildrenHandler
 
     const kindergartenList = await this.kindergartenRepository.getMany(
       kindergartensIds,
+      true, // ignoreDeleted
     );
 
     const results = await this.childrResultRepository.getMany(childrenIds);
