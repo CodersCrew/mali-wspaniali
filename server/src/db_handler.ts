@@ -27,7 +27,8 @@ export async function connect(): Promise<void> {
       dbName: 'mw-db',
     },
     binary: {
-      version: '6.0.14',
+      // version: '6.0.14',
+      version: '4.4.10',
     },
   });
 
