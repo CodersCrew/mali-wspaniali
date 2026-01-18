@@ -38,8 +38,8 @@ describe('CreateNewsletterHandler', () => {
 
       expect(sendSpy).toBeCalledWith(
         expect.objectContaining({
-          from: process.env.MAILERSEND_SENDER,
-          bcc: [process.env.MAILERSEND_SENDER],
+          from: 'fundacja@mali-wspaniali.pl',
+          bcc: ['fundacja@mali-wspaniali.pl'],
           subject: 'My title',
         }),
       );
@@ -72,7 +72,7 @@ describe('CreateNewsletterHandler', () => {
 
       expect(sendSpy).toBeCalledWith(
         expect.objectContaining({
-          from: process.env.MAILERSEND_SENDER,
+          from: 'fundacja@mali-wspaniali.pl',
           bcc: ['my-mail@mail.com', 'my-second-mail@mail.com'],
           subject: 'My title',
         }),
