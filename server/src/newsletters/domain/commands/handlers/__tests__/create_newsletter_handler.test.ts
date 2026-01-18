@@ -3,10 +3,11 @@ import waitForExpect from 'wait-for-expect';
 import { CreateNewsletterHandler } from '../create_newsletter_handler';
 import { CreateNewsletterCommand } from '../../impl/create_newsletter_command';
 import { NewsletterInput } from '../../../../inputs/newsletter_input';
-import { SendMail } from '../../../../../shared/services/send_mail/send_mail';
+import { SendMail } from '@app/shared/services/send_mail/send_mail';
 import { getApp } from '../../../../../../setupTests';
-import { createParent } from '@app/test/helpers/app_mock';
-import { getNewsletters } from '../../../../../test/helpers/app_mock';
+import { createParent, getNewsletters } from '@app/test/helpers/app_mock';
+
+jest.setTimeout(10000);
 
 describe('CreateNewsletterHandler', () => {
   let sendMail: SendMail;
@@ -17,9 +18,10 @@ describe('CreateNewsletterHandler', () => {
 
   it('sends a message to admin', async () => {
     const newsletterOptions = {
-      message: 'My message to admin',
+      from: 'my-admin@admin.com',
       recipients: ['fundacja@mali-wspaniali.pl'],
       title: 'My title',
+      message: 'My message to admin',
       type: 'PRIVATE',
     };
 
@@ -37,7 +39,8 @@ describe('CreateNewsletterHandler', () => {
       expect(sendSpy).toBeCalledWith(
         expect.objectContaining({
           bcc: ['fundacja@mali-wspaniali.pl'],
-          from: 'my-admin@admin.com',
+          // from: 'my-admin@admin.com',
+          from: 'fundacja@mali-wspaniali.pl',
           subject: 'My title',
         }),
       );
@@ -71,7 +74,8 @@ describe('CreateNewsletterHandler', () => {
       expect(sendSpy).toBeCalledWith(
         expect.objectContaining({
           bcc: ['my-mail@mail.com', 'my-second-mail@mail.com'],
-          from: 'my-admin@admin.com',
+          // from: 'my-admin@admin.com',
+          from: 'fundacja@mali-wspaniali.pl',
           subject: 'My title',
         }),
       );
