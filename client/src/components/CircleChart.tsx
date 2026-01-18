@@ -16,7 +16,10 @@ interface Props {
 export const CircleChart = memo(({ color, value, maxValue, label, enableInfoIcon, labelSuffix, disable }: Props) => {
     const classes = useStyles();
 
-    const dataEntry = { color, value: disable ? 0 : value };
+    const dataEntry = {
+        color,
+        value: disable ? 0 : value,
+    };
 
     return (
         <>
@@ -30,7 +33,11 @@ export const CircleChart = memo(({ color, value, maxValue, label, enableInfoIcon
                     return labelSuffix ? `${label || ''} ${labelSuffix}` : label;
                 }}
                 labelPosition={0}
-                labelStyle={{ fontSize: '14px', fontFamily: 'Montserrat', fontWeight: 'bold' }}
+                labelStyle={{
+                    fontSize: '14px',
+                    fontFamily: 'Montserrat',
+                    fontWeight: 'bold',
+                }}
                 background="rgba(0, 0, 0, 0.04)"
                 startAngle={270}
             />

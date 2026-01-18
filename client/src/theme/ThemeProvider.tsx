@@ -6,7 +6,10 @@ import { theme } from './theme';
 
 type Language = 'en' | 'pl';
 
-const languages: Record<Language, Localization> = { pl: plPL, en: enUS };
+const languages: Record<Language, Localization> = {
+    pl: plPL,
+    en: enUS,
+};
 
 type ThemeProviderProps = {
     language: Language;

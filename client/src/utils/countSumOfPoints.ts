@@ -23,5 +23,8 @@ export function countSumOfPoints(result: AssessmentResult) {
         lastMeasurementRunResult +
         lastMeasurementThrowResult;
 
-    return { sumOfPointsFirstMeasurement, sumOfPointsLastMeasurement };
+    return {
+        sumOfPointsFirstMeasurement,
+        sumOfPointsLastMeasurement,
+    };
 }

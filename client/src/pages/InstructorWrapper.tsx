@@ -14,7 +14,11 @@ export const InstructorWrapper: FC = ({ children }) => {
         const { firstname, lastname, mail } = user;
 
         if (!firstname || !lastname) {
-            openUpdateInstructorNameModal({ lastname, firstname, mail })
+            openUpdateInstructorNameModal({
+                lastname,
+                firstname,
+                mail,
+            })
                 .then((result) => {
                     if (result.decision && result.decision.accepted) {
                         updateUser(result.decision.name);

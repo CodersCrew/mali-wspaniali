@@ -22,7 +22,10 @@ export function SelectList({ value, label, items, disabled, onSelect }: Props) {
             SelectProps={{
                 MenuProps: {
                     getContentAnchorEl: null,
-                    anchorOrigin: { vertical: 'bottom', horizontal: 'left' },
+                    anchorOrigin: {
+                        vertical: 'bottom',
+                        horizontal: 'left',
+                    },
                 },
             }}
         >
