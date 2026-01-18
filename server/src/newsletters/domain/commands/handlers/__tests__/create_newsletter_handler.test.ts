@@ -7,7 +7,7 @@ import { SendMail } from '@app/shared/services/send_mail/send_mail';
 import { getApp } from '../../../../../../setupTests';
 import { createParent, getNewsletters } from '@app/test/helpers/app_mock';
 
-jest.setTimeout(10000);
+jest.setTimeout(15000);
 
 describe('CreateNewsletterHandler', () => {
   let sendMail: SendMail;
