@@ -43,6 +43,7 @@ jobs:
             working-directory: ./server
             JWT_SECRET: secret
             SENDER: my-admin@admin.com
+            MONGOMS_VERSION: 4.0.14
     build:
         needs: [lint-and-test]
         name: Build
