@@ -78,7 +78,7 @@ export class KindergartenRepository {
     const updated = await this.model.findOneAndUpdate(
       { _id: kindergartenId, isDeleted: false },
       options,
-      { new: true },
+      { new: true, useFindAndModify: false },
     );
 
     return KindergartenMapper.toDomainFrom(updated);
