@@ -18,6 +18,7 @@ describe('CreateNewsletterHandler', () => {
 
   it('sends a message to admin', async () => {
     const newsletterOptions = {
+      from: 'my-admin@admin.com',
       recipients: ['fundacja@mali-wspaniali.pl'],
       title: 'My title',
       message: 'My message to admin',
@@ -37,8 +38,8 @@ describe('CreateNewsletterHandler', () => {
 
       expect(sendSpy).toBeCalledWith(
         expect.objectContaining({
-          from: 'fundacja@mali-wspaniali.pl',
-          bcc: ['fundacja@mali-wspaniali.pl'],
+          from: process.env.MAILERSEND_SENDER,
+          bcc: [process.env.MAILERSEND_SENDER],
           subject: 'My title',
         }),
       );
@@ -71,7 +72,7 @@ describe('CreateNewsletterHandler', () => {
 
       expect(sendSpy).toBeCalledWith(
         expect.objectContaining({
-          from: 'fundacja@mali-wspaniali.pl',
+          from: process.env.MAILERSEND_SENDER,
           bcc: ['my-mail@mail.com', 'my-second-mail@mail.com'],
           subject: 'My title',
         }),
