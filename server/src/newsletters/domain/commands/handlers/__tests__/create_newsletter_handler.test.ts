@@ -83,6 +83,7 @@ describe('CreateNewsletterHandler', () => {
 
   async function createNewsletterWith(options: Partial<NewsletterInput> = {}) {
     const defaultOptions = {
+      from: 'fundacja@mali-wspaniali.pl',
       message: 'My message',
       recipients: [],
       title: 'My title',
