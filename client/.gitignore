@@ -29,3 +29,6 @@ debug.log
 # webstorm files
 .idea
 .eslintcache
+
+# nvm
+.nvmrc

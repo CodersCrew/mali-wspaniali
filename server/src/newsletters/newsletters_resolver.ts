@@ -14,6 +14,7 @@ import { GqlAuthGuard } from '../users/guards/jwt_guard';
 import { NewsletterKindergartenInput } from './inputs/newsletter_kinderkarten_input';
 import { NewsletterMapper } from './domain/mappers/newsletter_mapper';
 import { CurrentUser, LoggedUser } from '../users/params/current_user_param';
+import * as process from 'process';
 
 @UseInterceptors(SentryInterceptor)
 @Resolver()
@@ -40,7 +41,7 @@ export class NewsletterResolver {
 
     if (
       user.role === 'parent' &&
-      newsletter.recipients[0] === 'fundacja@mali-wspaniali.pl'
+      newsletter.recipients[0] === process.env.MAILERSEND_RECIPIENT_TO
     ) {
       newNewsletter = await this.commandBus.execute(
         new CreateNewsletterCommand(newsletter),

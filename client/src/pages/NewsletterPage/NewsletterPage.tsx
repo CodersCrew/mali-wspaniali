@@ -58,14 +58,16 @@ export default function NewsletterPage() {
                 type: `${values.generalRecipientType} ${values.specificRecipientType} ${values.type}`,
             })
                 .then(() => {
-                    openSnackbar({
+                    // eslint-disable-next-line no-void
+                    void openSnackbar({
                         text: t('newsletter.created'),
                     }).then(() => {
                         history.push('/admin/archive');
                     });
                 })
                 .catch(() => {
-                    openSnackbar({
+                    // eslint-disable-next-line no-void
+                    void openSnackbar({
                         text: t('newsletter.created-error'),
                         severity: 'error',
                     });

@@ -20,5 +20,9 @@ export function useCreateNewsletter() {
         await createNewsletter({ variables: { newsletter } });
     };
 
-    return { createNewsletter: handleCreateNewsletter, result: data, createNewsletterPending: loading || called };
+    return {
+        createNewsletter: handleCreateNewsletter,
+        result: data,
+        createNewsletterPending: loading || called,
+    };
 }

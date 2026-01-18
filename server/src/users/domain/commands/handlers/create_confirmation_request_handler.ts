@@ -36,7 +36,7 @@ export class CreateConfirmationRequestHandler
 
       this.sendMail.send({
         bcc: [user.mail],
-        from: process.env.SENDER,
+        from: process.env.MAILERSEND_SENDER,
         subject:
           'Potwierdzenie maila dzieli cię od wejścia do świata Małych Wspaniałych',
         text: 'register',
