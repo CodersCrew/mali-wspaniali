@@ -37,6 +37,7 @@ describe('CreateNewsletterHandler', () => {
 
       expect(sendSpy).toBeCalledWith(
         expect.objectContaining({
+          from: undefined,
           bcc: ['fundacja@mali-wspaniali.pl'],
           subject: 'My title',
         }),
@@ -70,6 +71,7 @@ describe('CreateNewsletterHandler', () => {
 
       expect(sendSpy).toBeCalledWith(
         expect.objectContaining({
+          from: undefined,
           bcc: ['my-mail@mail.com', 'my-second-mail@mail.com'],
           subject: 'My title',
         }),
