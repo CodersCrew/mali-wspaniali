@@ -24,7 +24,14 @@ function ArrowedCell({ text, isSelected, onClick, arrowSize = '1em', isActive = 
                 <span>{text}</span>
 
                 <IconButton className={classes.arrowIcon}>
-                    <Arrow classes={{ root: clsx({ [classes.arrow]: true, [classes.isActive]: isActive }) }} />
+                    <Arrow
+                        classes={{
+                            root: clsx({
+                                [classes.arrow]: true,
+                                [classes.isActive]: isActive,
+                            }),
+                        }}
+                    />
                 </IconButton>
             </span>
         </TableCell>

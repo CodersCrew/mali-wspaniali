@@ -35,7 +35,7 @@ export class ResetPasswordHandler
 
       await this.sendMail.send({
         bcc: [mail],
-        from: process.env.SENDER,
+        from: process.env.MAILERSEND_SENDER,
         subject: 'Zmiana hasła na platformie Mali Wspaniali',
         text: 'register',
         html: this.createTemplate(

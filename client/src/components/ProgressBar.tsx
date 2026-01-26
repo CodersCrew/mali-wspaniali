@@ -16,7 +16,10 @@ export function ProgressBar({ disabled, value }: Props) {
             classes={{
                 root: classes.progressBar,
                 bar: classes.progressBarDark,
-                colorPrimary: clsx({ [classes.progressBarLight]: true, [classes.progressBarDisabled]: disabled }),
+                colorPrimary: clsx({
+                    [classes.progressBarLight]: true,
+                    [classes.progressBarDisabled]: disabled,
+                }),
             }}
         />
     );

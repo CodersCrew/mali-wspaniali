@@ -38,7 +38,10 @@ export function openDialog<T, G = {}>(Dialog: FC<any>, options?: T): Promise<Dia
                             }}
                             makeDecision={(decision: Decision<G>) => {
                                 ReactDOM.unmountComponentAtNode(dialogElement);
-                                resolve({ decision, close: false });
+                                resolve({
+                                    decision,
+                                    close: false,
+                                });
                             }}
                         />
                     }

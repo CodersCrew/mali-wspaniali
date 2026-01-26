@@ -44,7 +44,9 @@ export class MailersendProvider implements Sendable {
       const chunk = bcc.slice(i, i + this.bccsPerEmail);
 
       const recipientTo = [
-        new Recipient(chunk.length > 1 ? process.env.SENDER : chunk[0]),
+        new Recipient(
+          chunk.length > 1 ? process.env.MAILERSEND_SENDER : chunk[0],
+        ),
       ];
       const recipients = chunk
         .filter(recipient => recipient !== recipientTo[0].email)

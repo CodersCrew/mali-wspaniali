@@ -9,6 +9,7 @@ import { ChildRepository } from '../../../../users/domain/repositories/child_rep
 import { Child } from '../../../../users/domain/models';
 import { User } from '../../../../users/domain/models/user_model';
 import { NewsletterCore } from '../../models/newsletter_model';
+import * as process from 'process';
 
 @EventsHandler(NewsletterCreatedEvent)
 export class NewsletterCreatedHandler
@@ -26,7 +27,7 @@ export class NewsletterCreatedHandler
 
     if (
       newsletter.recipients.length === 1 &&
-      newsletter.recipients[0] === 'fundacja@mali-wspaniali.pl'
+      newsletter.recipients[0] === process.env.MAILERSEND_RECIPIENT_TO
     ) {
       errors = await this.sendMailWith(newsletter, newsletter.recipients);
     }
@@ -67,7 +68,7 @@ export class NewsletterCreatedHandler
     bcc: string[],
   ): Promise<string[]> {
     return await this.sendMail.send({
-      from: process.env.SENDER,
+      from: process.env.MAILERSEND_SENDER,
       bcc,
       subject: newsletter.title,
       html: getTemplate({

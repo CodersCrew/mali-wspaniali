@@ -4,7 +4,7 @@ import { Model, UpdateQuery } from 'mongoose';
 
 import { UserCore, User } from '../models/user_model';
 import { UserDocument } from '../../schemas/user_schema';
-import { KeyCode } from '../../../key_codes/domain/models/key_code_model';
+import { KeyCode } from '@app/key_codes/domain/models/key_code_model';
 import { UserMapper } from '../mappers/user_mapper';
 import { UserDTO } from '../../dto/user_dto';
 import { UserPagination } from '@app/users/params/user_pagination';
@@ -37,7 +37,7 @@ export class UserRepository {
       )
       .lean()
       .exec()
-      .then((users) => users.map(parseUser));
+      .then(users => users.map(parseUser));
   }
 
   async getAll(options: UserPagination): Promise<User[]> {
@@ -82,7 +82,7 @@ export class UserRepository {
       result.limit(10);
     }
 
-    return await result.exec().then((users) => users.map(parseUser));
+    return await result.exec().then(users => users.map(parseUser));
   }
 
   async getByMail(mail: string): Promise<User> {
@@ -103,21 +103,21 @@ export class UserRepository {
       })
       .lean()
       .exec()
-      .then((users) => users.map(parseUser));
+      .then(users => users.map(parseUser));
   }
 
   async forEach(cb: (user: UserDocument) => void): Promise<void> {
     await this.userModel
       .find({ isConfirmed: true })
       .cursor()
-      .eachAsync((user) => cb(user));
+      .eachAsync(user => cb(user));
   }
 
   async forEachAdmin(cb: (user: UserDocument) => void): Promise<void> {
     await this.userModel
       .find({ role: 'admin', isConfirmed: true })
       .cursor()
-      .eachAsync((user) => cb(user));
+      .eachAsync(user => cb(user));
   }
 
   async create(
@@ -188,6 +188,7 @@ export class UserRepository {
     );
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   update(id: string, updates: Partial<Omit<UserCore, '_id'>>) {
     return this.userModel.findOneAndUpdate({ _id: id }, updates, {
       useFindAndModify: false,
@@ -213,14 +214,16 @@ export class UserRepository {
 
   // for e2e purpose only
   async confirmUser(mail: string): Promise<void> {
-    await this.userModel.findOneAndUpdate({ mail }, { isConfirmed: true });
+    await this.userModel.findOneAndUpdate(
+      { mail },
+      { isConfirmed: true },
+      { useFindAndModify: false },
+    );
   }
 }
 
 function parseUser(user: UserDocument) {
   if (user) {
-    const recreatedUser = UserMapper.toDomain(user as unknown as UserDTO);
-
-    return recreatedUser;
+    return UserMapper.toDomain((user as unknown) as UserDTO);
   }
 }

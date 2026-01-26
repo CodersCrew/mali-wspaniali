@@ -32,20 +32,35 @@ export const handlers = [
 
 function getAssessmentChange(id: string): Partial<Assessment> {
     if (id === 'only-not-done') {
-        return { firstMeasurementStatus: 'active', lastMeasurementStatus: 'active' };
+        return {
+            firstMeasurementStatus: 'active',
+            lastMeasurementStatus: 'active',
+        };
     }
 
     if (id === 'only-first-done') {
-        return { firstMeasurementStatus: 'done', lastMeasurementStatus: 'active' };
+        return {
+            firstMeasurementStatus: 'done',
+            lastMeasurementStatus: 'active',
+        };
     }
 
     if (id === 'only-last-done') {
-        return { firstMeasurementStatus: 'active', lastMeasurementStatus: 'done' };
+        return {
+            firstMeasurementStatus: 'active',
+            lastMeasurementStatus: 'done',
+        };
     }
 
     if (id === 'only-done') {
-        return { firstMeasurementStatus: 'done', lastMeasurementStatus: 'done' };
+        return {
+            firstMeasurementStatus: 'done',
+            lastMeasurementStatus: 'done',
+        };
     }
 
-    return { firstMeasurementStatus: 'done', lastMeasurementStatus: 'done' };
+    return {
+        firstMeasurementStatus: 'done',
+        lastMeasurementStatus: 'done',
+    };
 }
