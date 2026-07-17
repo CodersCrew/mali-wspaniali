@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Box, Grid, MenuItem, InputAdornment, TextField } from '@material-ui/core/';
+import { Box, Grid, MenuItem, CircularProgress, InputAdornment, TextField } from '@material-ui/core/';
 import { createStyles, makeStyles } from '@material-ui/styles';
 import { useTranslation } from 'react-i18next';
 import SaveAltIcon from '@material-ui/icons/SaveAlt';
@@ -13,6 +13,10 @@ import { Assessment } from '@app/graphql/types';
 import { useKindergartensWithChildren } from '@app/operations/queries/Kindergartens/getKindergartensWithChildren';
 import { Theme } from '@app/theme';
 
+// import { useAssessmentResults } from '@app/operations/queries/Assessment/getAssessmentResults';
+// import { Result } from '@app/components/ResultPreview/Result';
+import axios from 'axios';
+import FileSaver from 'file-saver';
 import { Search as SearchIcon } from '@material-ui/icons';
 import { EmptyPage } from '@app/components/EmptyPage';
 import { TestResultsTable } from './KindergartenTable/TestResultsTable';
@@ -25,8 +29,11 @@ export default function TestResultsPage() {
     const classes = useStyles();
     const { t } = useTranslation();
     const [page, setPage] = useState(0);
+    const [loading, setLoading] = useState(false);
     const [searchPhrase, setSearchPhrase] = useState('');
 
+    // const { kindergartenList, isKindergartenListLoading } = useKindergartensWithChildren(assessmentId, page);
+    // const { assessmentResults } = useAssessmentResults(assessmentId);
     const { kindergartenList, isKindergartenListLoading } = useKindergartensWithChildren(
         assessmentId,
         page,
@@ -46,6 +53,7 @@ export default function TestResultsPage() {
             },
         });
     };
+
     useEffect(() => {
         activePage(['admin-menu.results.title', 'admin-menu.results.table']);
     }, []);
@@ -59,6 +67,43 @@ export default function TestResultsPage() {
     };
     const handleSelectAssessmentType = (selectedAssessmentType: AssessmentPart) => {
         pushToAdminResult(assessmentId, selectedAssessmentType.type);
+    };
+
+    const downloadResults = async () => {
+        // TODO: remove!
+        /*
+        if (assessmentResults) {
+            console.log('pobierz wyniki:', assessmentResults);
+            const result = assessmentResults.kindergartens[0].kindergarten.children[4].results[0];
+            const res = new Result({ result });
+            console.log('new Result - age:', res.getChildAge());
+        } else {
+            console.log('brak wyników');
+        }
+*/
+
+        const FILE_NAME = 'test-przedszkole-agatka.xlsx';
+
+        try {
+            const url = process.env.VITE_APP_API
+                ? `${process.env.VITE_APP_API}/children/result_sheet/${assessmentId}`
+                : `http://localhost:3005/children/result_sheet/${assessmentId}`;
+
+            const token = localStorage.getItem('token') || '';
+
+            setLoading(true);
+            const response = await axios.get(url, {
+                headers: {
+                    authorization: token,
+                },
+                responseType: 'blob',
+            });
+
+            FileSaver.saveAs(response.data, FILE_NAME);
+        } catch (error: unknown) {
+            console.log({ error });
+        }
+        setLoading(false);
     };
 
     if (!kindergartenList) return <NoResults />;
@@ -78,10 +123,15 @@ export default function TestResultsPage() {
                                         {assessment.title}
                                     </MenuItem>
                                 ))}
+                                disabled={loading}
                             />
                         </div>
 
-                        <TestToggleButton value={selectedAssessmentPart} onChange={handleSelectAssessmentType} />
+                        <TestToggleButton
+                            value={selectedAssessmentPart}
+                            onChange={handleSelectAssessmentType}
+                            disabled={loading}
+                        />
                     </Box>
 
                     <TextField
@@ -103,18 +153,18 @@ export default function TestResultsPage() {
 
                     <Box className={classes.optionsContainer} justifyContent={'flex-end'}>
                         <ButtonSecondary
-                            onClick={() => {
-                                console.log('pobierz wyniki');
-                            }}
+                            onClick={downloadResults}
                             icon={<SaveAltIcon />}
                             innerText={t('test-results.download-result')}
+                            disabled={loading}
                         />
+
+                        {loading && <CircularProgress size={24} className={classes.buttonProgress} />}
                     </Box>
                 </Grid>
 
                 <Box className={classes.informationContainer} justifyContent="space-between" alignItems={'center'}>
                     <span className={classes.measurementText}>{t(selectedAssessmentPart.assessmentName)}</span>
-
                     <p>
                         <span className={classes.ResultStatusText}>{t('test-results.status-result')}: </span>
                         {t(`manage-test-view.test-list.${selectedAssessment.firstMeasurementStatus}`)}
@@ -189,6 +239,18 @@ const useStyles = makeStyles((theme: Theme) =>
         ResultStatusText: {
             fontSize: 16,
             fontWeight: 500,
+        },
+        buttonProgress: {
+            color: theme.palette.secondary.main,
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            marginTop: -12,
+            marginLeft: -12,
+            zIndex: 1000,
+        },
+        buttonProgressText: {
+            color: theme.palette.action.hover,
         },
     }),
 );

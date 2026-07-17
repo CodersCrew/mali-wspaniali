@@ -99,7 +99,7 @@ export class ChildResolver {
   @ResolveField(() => Int, {
     nullable: true,
     description:
-      "Returns child's age, if run on concrete assessment context, returns age in relation to firstMeasuremtnDate / lastMeasurementDate if the first is not available, if run without any context in returns age in realation to the current date",
+      "Returns child's age, if run on concrete assessment context, returns age in relation to firstMeasurementDate / lastMeasurementDate if the first is not available, if run without any context in returns age in relation to the current date",
   })
   @UseGuards(GqlAuthGuard)
   async age(

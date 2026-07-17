@@ -164,6 +164,18 @@ export interface KindergartenWithChildren {
     };
 }
 
+export interface KindergartenWithChildrenResults {
+    kindergarten: {
+        _id: string;
+        name: string;
+        address: string;
+        firstMeasurementResultCount: number;
+        lastMeasurementResultCount: number;
+        maxResultCount: number;
+        children: Child[];
+    };
+}
+
 export interface Kindergarten {
     _id: string;
     name: string;
@@ -260,6 +272,20 @@ export interface Assessment {
         kindergarten: Kindergarten | null;
     }[];
     groups: { kindergartenId: string; group: string }[];
+}
+
+export interface AssessmentResultsForDownload {
+    _id: string;
+    title: string;
+    firstMeasurementStartDate: Date;
+    firstMeasurementEndDate: Date;
+    firstMeasurementStatus: string;
+    firstMeasurementResultCount: number;
+    lastMeasurementStartDate: Date;
+    lastMeasurementEndDate: Date;
+    lastMeasurementStatus: string;
+    lastMeasurementResultCount: number;
+    kindergartens: KindergartenWithChildrenResults[];
 }
 
 export interface AssessmentResult {

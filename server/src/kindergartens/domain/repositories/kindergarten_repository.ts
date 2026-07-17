@@ -43,18 +43,17 @@ export class KindergartenRepository {
       );
   }
 
-  getMany(ids: string[]): Promise<Kindergarten[]> {
+  getMany(ids: string[], ignoreDeleted = false): Promise<Kindergarten[]> {
+    const filter: any = {
+      _id: { $in: ids },
+    };
+
+    if (!ignoreDeleted) {
+      filter.isDeleted = false;
+    }
+
     return this.model
-      .find(
-        {
-          _id: {
-            $in: ids,
-          },
-          isDeleted: false,
-        },
-        null,
-        { sort: { name: 1 } },
-      )
+      .find(filter, null, { sort: { name: 1 } })
       .exec()
       .then(kindergartenList => {
         return kindergartenList.map(k => KindergartenMapper.toDomainFrom(k));
