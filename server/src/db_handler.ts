@@ -20,11 +20,13 @@ export async function clearDatabase(): Promise<void> {
   return await conn.db((process as ExtendedProcess).mongoDbName).dropDatabase();
 }
 
+const TEST_DB_NAME = 'mw-db';
+
 export async function connect(): Promise<void> {
   const mongod = await MongoMemoryServer.create({
     instance: {
       port: 9002,
-      dbName: 'mw-db',
+      dbName: TEST_DB_NAME,
     },
     binary: {
       version: '6.0.14',
@@ -33,12 +35,8 @@ export async function connect(): Promise<void> {
 
   (process as ExtendedProcess).mongoInstance = mongod;
 
-  await mongod.start();
-
-  await mongod.ensureInstance();
-
-  const dbName = await mongod.getDbName();
-  const mongoUri = await mongod.getUri();
+  const dbName = TEST_DB_NAME;
+  const mongoUri = mongod.getUri(dbName);
 
   (process as ExtendedProcess).mongoUri = mongoUri;
   (process as ExtendedProcess).mongoDbName = dbName;
