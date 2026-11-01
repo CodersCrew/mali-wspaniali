@@ -18,7 +18,8 @@
     "test:watch": "jest --watch --detectOpenHandles --runInBand",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "env NODE_ENV=test jest --runInBand --config ./jest-e2e.json"
+    "test:e2e": "env NODE_ENV=test jest --runInBand --config ./jest-e2e.json",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@apollo/gateway": "^0.17.0",
@@ -82,6 +83,7 @@
     "jest-serial-runner": "^1.1.0",
     "mockdate": "^3.0.3",
     "mongodb-memory-server": "^8.16.1",
+    "patch-package": "^8.0.0",
     "prettier": "^1.19.1",
     "supertest": "^4.0.2",
     "ts-jest": "26.1.0",
