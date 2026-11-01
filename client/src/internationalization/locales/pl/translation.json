@@ -381,6 +381,14 @@
                 }
             }
         },
+        "results-no-params-view": {
+            "title": "Nie można wyświetlić wyników",
+            "description": "Normy oceny sprawności obejmują dzieci w wieku od 2 do 7 lat. W dniu pomiaru dziecko było poza tym przedziałem wiekowym ({{age}}), dlatego wyniku nie da się ocenić.",
+            "description-unknown-age": "Normy oceny sprawności obejmują dzieci w wieku od 2 do 7 lat. W dniu pomiaru dziecko było poza tym przedziałem wiekowym, dlatego wyniku nie da się ocenić.",
+            "age_0": "{{count}} rok",
+            "age_1": "{{count}} lata",
+            "age_2": "{{count}} lat"
+        },
         "results-empty-view": {
             "title": "Brak wyników",
             "empty-results-reason": "Wyniki nie zostały jeszcze wprowadzone z jednego z trzech powodów:",

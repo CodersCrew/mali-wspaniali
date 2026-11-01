@@ -1,2 +1,5 @@
 ﻿/.idea/
 client/*.log
+
+# Lokalne skrypty i notatki (nie commitujemy)
+/.scratch/

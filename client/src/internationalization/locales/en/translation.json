@@ -363,6 +363,13 @@
                 }
             }
         },
+        "results-no-params-view": {
+            "title": "Results cannot be displayed",
+            "description": "Fitness scoring norms cover children aged 2 to 7. On the day of the measurement the child was outside this age range ({{age}}), so the result cannot be scored.",
+            "description-unknown-age": "Fitness scoring norms cover children aged 2 to 7. On the day of the measurement the child was outside this age range, so the result cannot be scored.",
+            "age": "{{count}} year",
+            "age_plural": "{{count}} years"
+        },
         "results-empty-view": {
             "title": "No results",
             "empty-results-reason": "The results have not yet been entered for one of three reasons:",

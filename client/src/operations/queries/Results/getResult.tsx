@@ -23,6 +23,7 @@ export const GET_ASSESSMENT_RESULTS = gql`
             assessment {
                 _id
                 title
+                firstMeasurementStartDate
                 firstMeasurementStatus
                 lastMeasurementStatus
             }
