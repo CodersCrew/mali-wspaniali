@@ -1,4 +1,6 @@
 import MockDate from 'mockdate';
+import waitForExpect from 'wait-for-expect';
+
 import {
   addChild,
   createKindergartenWith,
@@ -30,9 +32,13 @@ describe('DeleteKindergartenHandler', () => {
       expect(kindergarten.isDeleted).toBe(false);
 
       await anonymizeKindergarten(kindergarten.id);
-      const anonymizedKindergarten = await getKindergarten(kindergarten.id);
 
-      expect(anonymizedKindergarten).toBeNull();
+      // isDeleted is persisted asynchronously by KindergartenUpdatedHandler
+      await waitForExpect(async () => {
+        const anonymizedKindergarten = await getKindergarten(kindergarten.id);
+
+        expect(anonymizedKindergarten).toBeNull();
+      });
     });
   });
 
