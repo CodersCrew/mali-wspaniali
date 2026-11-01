@@ -43,6 +43,7 @@ jobs:
             working-directory: ./server
             JWT_SECRET: secret
             MAILERSEND_SENDER: fundacja@mali-wspaniali.pl
+            MAILERSEND_RECIPIENT_TO: fundacja@mali-wspaniali.pl
     build:
         needs: [lint-and-test]
         name: Build
