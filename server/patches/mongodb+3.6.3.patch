@@ -1,0 +1,19 @@
+diff --git a/node_modules/mongodb/lib/core/uri_parser.js b/node_modules/mongodb/lib/core/uri_parser.js
+index eac9bc9..a58cc9f 100644
+--- a/node_modules/mongodb/lib/core/uri_parser.js
++++ b/node_modules/mongodb/lib/core/uri_parser.js
+@@ -554,11 +554,9 @@ function parseConnectionString(uri, options, callback) {
+   options = Object.assign({}, { caseTranslate: true }, options);
+ 
+   // Check for bad uris before we parse
+-  try {
+-    URL.parse(uri);
+-  } catch (e) {
+-    return callback(new MongoParseError('URI malformed, cannot be parsed'));
+-  }
++  // Pre-check with legacy URL.parse removed: newer Node (e.g. 26) throws on
++  // multi-host URIs ("Invalid port"), which breaks every mongodb+srv://
++  // connection. Hosts are still validated below via HOSTS_RX and per-host URL.parse.
+ 
+   const cap = uri.match(HOSTS_RX);
+   if (!cap) {
