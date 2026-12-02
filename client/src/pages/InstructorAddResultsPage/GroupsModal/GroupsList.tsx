@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -36,29 +36,23 @@ interface GroupsListProps {
 }
 
 export function GroupsList(props: GroupsListProps) {
-    const [groupList, setGroupList] = useState<Group[]>([]);
     const [editMode, setEditMode] = useState(false);
-    const [currentlyEdited, setCurrentlyEdited] = useState('');
-    const [groupTransferList, setGroupTransferList] = useState('');
+    // Groups have no id, so a group is identified by its index in assessment.groups.
+    const [editedIndex, setEditedIndex] = useState<number | null>(null);
+    const [draftName, setDraftName] = useState('');
+    const [groupTransferList, setGroupTransferList] = useState<number | null>(null);
     const { updateAssessment, isUpdatePending } = useUpdateAssessment();
     const { refetchAssessment } = useAssessment(props.assessment._id);
     const { assessments } = useAssessments({ withChildren: true });
 
     const { t } = useTranslation();
 
-    useEffect(() => {
-        setGroupList(props.assessment.groups);
-    }, [props.assessment, props.selectedKindergarten]);
     const classes = useStyles();
 
-    const setGroupName = (id: string, name: string) => {
-        setCurrentlyEdited(name);
-        setGroupList(groupList.map((group) => (group.group === id ? { ...group, group: name } : group)));
-    };
-
-    const sortedGroups = [...groupList]
-        .filter((g) => g.kindergartenId === props.selectedKindergarten)
-        .sort((a, b) => (a.group < b.group ? -1 : 1));
+    const sortedGroups = props.assessment.groups
+        .map((group, index) => ({ group, index }))
+        .filter(({ group }) => group.kindergartenId === props.selectedKindergarten)
+        .sort((a, b) => (a.group.group < b.group.group ? -1 : 1));
 
     const currentAssessment = assessments.find((a) => a._id === props.assessment._id);
 
@@ -82,7 +76,7 @@ export function GroupsList(props: GroupsListProps) {
                         size="small"
                         onClick={() => {
                             setEditMode(!editMode);
-                            setCurrentlyEdited('');
+                            setEditedIndex(null);
                         }}
                     >
                         <EditIcon color={editMode ? 'secondary' : 'disabled'} />
@@ -90,11 +84,11 @@ export function GroupsList(props: GroupsListProps) {
                 </Tooltip>
             </Grid>
             <Box mt={2} />
-            {sortedGroups.map((group) => {
+            {sortedGroups.map(({ group, index }) => {
                 const isGroupDisabled = isUpdatePending || areChildrenAssingedToGroup(group, kindergartenResults);
 
                 return (
-                    <Box key={group.group + group.kindergartenId} width="100%">
+                    <Box key={index} width="100%">
                         <Divider />
                         <Box
                             display="flex"
@@ -104,7 +98,7 @@ export function GroupsList(props: GroupsListProps) {
                             alignItems="center"
                             className={classes.row}
                         >
-                            {currentlyEdited === group.group ? (
+                            {editedIndex === index ? (
                                 <Box
                                     display="flex"
                                     width="60%"
@@ -113,31 +107,34 @@ export function GroupsList(props: GroupsListProps) {
                                     alignItems="center"
                                 >
                                     <OutlinedTextField
-                                        value={group.group}
+                                        value={draftName}
                                         label={t('groupsModal.group-name').toString()}
-                                        onChange={(value: string) => setGroupName(group.group, value)}
+                                        onChange={setDraftName}
                                         options={{ autoFocus: true }}
                                     />
                                     <Tooltip title={<>{t('groupsModal.save')}</>}>
-                                        <IconButton size="small" onClick={onGroupChange}>
-                                            <DoneIcon color="primary" className={classes.button} />
-                                        </IconButton>
+                                        <span>
+                                            <IconButton
+                                                size="small"
+                                                onClick={onGroupChange}
+                                                disabled={!isDraftNameValid()}
+                                            >
+                                                <DoneIcon
+                                                    color={isDraftNameValid() ? 'primary' : 'disabled'}
+                                                    className={classes.button}
+                                                />
+                                            </IconButton>
+                                        </span>
                                     </Tooltip>
                                     <Tooltip title={<>{t('groupsModal.close')}</>}>
-                                        <IconButton
-                                            size="small"
-                                            onClick={() => {
-                                                setCurrentlyEdited('');
-                                                setGroupList(props.assessment.groups);
-                                            }}
-                                        >
+                                        <IconButton size="small" onClick={() => setEditedIndex(null)}>
                                             <CloseIcon color="disabled" className={classes.button} />
                                         </IconButton>
                                     </Tooltip>
                                 </Box>
                             ) : (
                                 <GroupWithTransferList
-                                    isOpen={groupTransferList === group.group}
+                                    isOpen={groupTransferList === index}
                                     group={group}
                                     childrenList={currentChildren}
                                     results={kindergartenResults}
@@ -150,7 +147,10 @@ export function GroupsList(props: GroupsListProps) {
                                         <IconButton
                                             size="small"
                                             disabled={isUpdatePending}
-                                            onClick={() => setCurrentlyEdited(group.group)}
+                                            onClick={() => {
+                                                setEditedIndex(index);
+                                                setDraftName(group.group);
+                                            }}
                                         >
                                             <EditIcon color={isUpdatePending ? 'disabled' : 'inherit'} />
                                         </IconButton>
@@ -168,7 +168,7 @@ export function GroupsList(props: GroupsListProps) {
                                             <IconButton
                                                 size="small"
                                                 disabled={isGroupDisabled}
-                                                onClick={() => onGroupDelete(group)}
+                                                onClick={() => onGroupDelete(group, index)}
                                             >
                                                 <DeleteIcon color={isGroupDisabled ? 'disabled' : 'inherit'} />
                                             </IconButton>
@@ -178,11 +178,9 @@ export function GroupsList(props: GroupsListProps) {
                             ) : (
                                 <IconButton
                                     size="small"
-                                    onClick={() =>
-                                        setGroupTransferList((prev) => (prev === group.group ? '' : group.group))
-                                    }
+                                    onClick={() => setGroupTransferList((prev) => (prev === index ? null : index))}
                                 >
-                                    {groupTransferList === group.group ? (
+                                    {groupTransferList === index ? (
                                         <ChevronRightIcon className={classes.icon} />
                                     ) : (
                                         <ChevronLeftIcon className={classes.icon} />
@@ -196,28 +194,45 @@ export function GroupsList(props: GroupsListProps) {
         </Grid>
     );
 
-    function onGroupDelete(group: Group) {
+    function onGroupDelete(group: Group, groupIndex: number) {
         openGroupsDeleteModal(group).then((response) => {
             if (!response.decision?.accepted) return;
 
             updateAssessment(props.assessment._id, {
-                groups: props.assessment.groups
-                    .filter((g) => {
-                        if (g.group === group.group && g.kindergartenId === group.kindergartenId) return false;
-
-                        return true;
-                    })
-                    .map(({ group: name, kindergartenId }) => ({ group: name, kindergartenId })),
+                groups: normalizeGroups(props.assessment.groups.filter((_, i) => i !== groupIndex)),
             }).then(refetchAssessment);
         });
     }
 
+    function isDraftNameValid() {
+        if (editedIndex === null) return false;
+
+        const name = draftName.trim();
+        const edited = props.assessment.groups[editedIndex];
+
+        if (!name || !edited) return false;
+
+        return !props.assessment.groups.some(
+            (g, i) => i !== editedIndex && g.kindergartenId === edited.kindergartenId && g.group === name,
+        );
+    }
+
     function onGroupChange() {
+        if (editedIndex === null || !isDraftNameValid()) return;
+
+        const name = draftName.trim();
+
         updateAssessment(props.assessment._id, {
-            groups: groupList.map(({ group: name, kindergartenId }) => ({ group: name, kindergartenId })),
+            groups: normalizeGroups(
+                props.assessment.groups.map((g, i) => (i === editedIndex ? { ...g, group: name } : g)),
+            ),
         })
             .then(refetchAssessment)
-            .then(() => setCurrentlyEdited(''));
+            .then(() => setEditedIndex(null));
+    }
+
+    function normalizeGroups(groups: Group[]) {
+        return groups.map(({ group: name, kindergartenId }) => ({ group: name, kindergartenId }));
     }
 
     function areChildrenAssingedToGroup(group: Group, results: AssessmentResult[]) {
