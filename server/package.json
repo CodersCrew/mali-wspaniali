@@ -63,7 +63,7 @@
     "xlsx": "^0.17.0"
   },
   "devDependencies": {
-    "@nestjs/cli": "^8.2.8",
+    "@nestjs/cli": "^12.0.15",
     "@nestjs/schematics": "^8.0.11",
     "@nestjs/testing": "^7.0.0",
     "@types/axios": "^0.14.0",
